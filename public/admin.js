@@ -90,3 +90,32 @@ $('upload').onsubmit=e=>{
 }
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 
+
+function directoryCSV(rows){
+ const quote=value=>'"'+String(value??'').replace(/"/g,'""')+'"'
+ return '\uFEFFStreet,Code,Notes,Key Fob\r\n'+rows.map(r=>
+   [r.street,r.code,r.notes,r.keyFob].map(quote).join(',')
+ ).join('\r\n')
+}
+const csvButton=document.createElement('button')
+csvButton.type='button'
+csvButton.textContent='Export All Addresses (CSV)'
+$('count').after(csvButton)
+csvButton.onclick=()=>run(async()=>{
+ await request('login')
+ const rows=await request()
+ if(!rows.length)return 'No addresses to export.'
+ const blob=new Blob([directoryCSV(rows)],{type:'text/csv;charset=utf-8'})
+ const url=URL.createObjectURL(blob)
+ const link=document.createElement('a')
+ const now=new Date()
+ const date=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(n=>String(n).padStart(2,'0')).join('-')
+ link.download='SearchWRX-'+date+'.csv'
+ link.href=url
+ document.body.append(link)
+ link.click()
+ link.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),60000)
+ return 'CSV download requested for '+rows.length+' addresses. Import all columns as text in Excel.'
+})
+
