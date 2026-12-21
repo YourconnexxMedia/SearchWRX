@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 45 1346 295">
+<title>SearchWRX</title>
+<defs>
+<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#22f3e7"/><stop offset=".53" stop-color="#07aff8"/><stop offset="1" stop-color="#004bff"/></linearGradient>
+<linearGradient id="ring" x1=".8" y1="0" x2=".2" y2="1"><stop stop-color="#29ffdf"/><stop offset=".46" stop-color="#02b8fa"/><stop offset="1" stop-color="#003eff"/></linearGradient>
+<linearGradient id="type" x2="0" y2="1"><stop stop-color="#0bcffc"/><stop offset="1" stop-color="#0089ff"/></linearGradient>
+</defs>
+<g stroke-linecap="round" fill="none">
+<path stroke="url(#blue)" stroke-width="21" d="M174 94H255M103 137H128M164 137H228M64 181H68M104 181H223M125 225H131M166 225H240M189 266H268"/>
+<path stroke="url(#ring)" stroke-width="44" d="M422 257L482 314"/>
+<circle cx="335" cy="173" r="112" stroke="url(#ring)" stroke-width="25"/>
+</g>
+<path fill="url(#blue)" d="M256 140H282L308 185L322 160L335 183L308 231ZM311 140H337L362 185L388 140H414L362 231Z"/>
+<g fill="none" stroke="url(#type)" stroke-width="11">
+<path d="M561 162C545 145 508 148 508 169C508 196 561 179 561 206C561 230 522 232 505 214M648 213A37 37 0 1 1 654 188H583M749 148V230M749 188A36 37 0 1 1 677 188A36 37 0 1 1 749 188M781 148V230M781 185Q784 143 819 153M888 162A37 37 0 1 0 888 215M912 114V230M912 185C912 140 979 138 979 185V230"/>
+</g>
+<path fill="url(#blue)" fill-rule="evenodd" d="M995 120H1024L1041 193L1066 146L1060 120H1089L1106 193L1144 120H1173L1114 231H1087L1076 181L1049 231H1023ZM1178 120H1238Q1269 120 1263 155L1261 166Q1256 191 1230 194L1254 225L1303 175L1267 120H1301L1324 155L1359 120H1393L1337 175L1372 231H1339L1317 196L1280 231H1225L1197 194H1184L1177 231H1151L1166 144ZM1190 146L1187 168H1228Q1237 168 1238 156Q1240 146 1230 146Z"/>
+</svg>
