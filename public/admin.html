@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin • SearchWRX</title><link rel="icon" href="/icon.svg">
+<style>
+*{box-sizing:border-box}body{color-scheme:dark;background:#03070d;color:#edf7ff;font:16px/1.5 system-ui;margin:auto;width:min(94%,1040px)}
+header,nav,article{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:30px 0}img{width:min(49vw,230px);margin-right:auto}a{color:#36dffa}
+section,form{padding:24px;background:#091425;border:1px solid #1d3754;border-radius:18px;margin-bottom:16px}
+#login{max-width:440px;margin:9vh auto;background:linear-gradient(135deg,#0c2440,#08101c)}
+h1,h2{margin:0 0 18px;letter-spacing:-.04em}h2{font-size:20px}
+textarea,input,button{font:inherit;color:inherit;background:#040d19;border:1px solid #284867;padding:11px;border-radius:9px;max-width:100%;min-width:0}
+input{display:block;width:100%;margin:6px 0 15px}button{color:#48eafa;cursor:pointer;font-size:14px;font-weight:600}button:hover{border-color:cyan}
+.primary{background:linear-gradient(115deg,#26efea,#12a6ff);color:#021424;border:none;padding:13px 20px}
+label,p,small{color:#abc1d9}small{display:block;font-size:14px}
+#grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}label{display:block;min-width:0}
+article{padding:16px 0;border-top:1px solid #1c324c}article div{flex:1;min-width:130px;overflow-wrap:anywhere}
+.danger{color:#ff9fba}output{display:block;color:#39ebe1;background:#071522;border-radius:10px;position:sticky;top:0;z-index:1}output:not(:empty){padding:14px;margin-bottom:12px}
+#login button{width:100%}#fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+@media(max-width:760px){#grid{display:block}section,form{padding:16px}article{gap:6px}#fields{grid-template-columns:1fr 1fr}#fields label:first-child{grid-column:1/-1}}
+textarea{display:block;width:100%;resize:vertical}article div{min-width:0;overflow-wrap:anywhere}small{white-space:pre-wrap}#editor label{display:block;margin-bottom:12px}[hidden]{display:none!important}</style>
+<header><img src="/searchwrx.svg" alt="SearchWRX"><a href="/">Directory</a><button hidden id="logout">Sign out</button></header>
+<output id="status" aria-live="polite"></output>
+<form id="login"><h1>Admin sign in</h1><label>Admin password<input required type="password" autocomplete="current-password" id="password"></label><button class="primary">Sign in</button></form>
+<main hidden>
+<p>All saved fields are public. Only enter information safe to share publicly.</p><h1>Manage addresses</h1>
+<div id="grid">
+<form id="editor"><h2 id="heading">Add address</h2>
+<label>Street · required<input required name="street" maxlength="255"></label>
+<label>Code<input name="code" maxlength="255" autocomplete="off"></label>
+<label>Notes<textarea rows="4" name="notes" maxlength="4000"></textarea></label>
+<label>Key Fob<input name="keyFob" maxlength="255" autocomplete="off"></label>
+<nav><button class="primary" id="save">Add address</button><button type="button" hidden id="cancel">Cancel</button></nav></form>
+<form id="upload"><h2>Bulk import</h2><p>Upload a CSV or Excel (.xlsx) file with Street, Code, Notes and Key Fob columns. Format codes and fobs as text to keep leading zeros. Up to 1,000 rows per file. Duplicates are skipped.</p>
+<a href="/template.csv" download>Download CSV template</a>
+<input type="file" accept=".csv,.xlsx" required aria-label="Choose address file" id="file"><button>Import addresses</button></form>
+</div>
+<section><h2 id="count">Addresses</h2><input type="search" placeholder="Search all addresses" aria-label="Search addresses" id="query"><div id="list"></div></section>
+</main><script defer src="/import.js"></script><script defer src="/admin.js"></script></html>
+
